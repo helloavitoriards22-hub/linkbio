@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio | @helloaapk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #0093d3;
+        }
+
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* Novo Botão de Play Discreto no Canto Superior Direito */
+        .music-control-top {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1.5px solid #0093d3;
+            color: #0093d3;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 147, 211, 0.2);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .music-control-top.active {
+            background: #0093d3;
+            color: #fff;
+            animation: pulse-small 1.5s infinite;
+        }
+
+        @keyframes pulse-small {
+            0% { box-shadow: 0 0 0 0 rgba(0, 147, 211, 0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(0, 147, 211, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 147, 211, 0); }
+        }
+
+        /* Container de Conteúdo */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 25px;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 147, 211, 0.2);
+            margin: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #0093d3;
+            margin-bottom: 10px;
+            object-fit: cover;
+            background: white;
+            box-shadow: 0 0 20px rgba(0, 147, 211, 0.3);
+        }
+
+        h1 { font-size: 1.6rem; font-weight: 800; margin: 0; }
+
+        .video-wrapper {
+            margin: 20px 0;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 3px solid #0093d3;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .link-icon-only {
+            background: #0093d3;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        #youtube-player-hidden {
+            display: none;
+        }
+
+        .footer { margin-top: 25px; font-size: 0.8rem; color: #777; }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="music-control-top" id="musicBtnTop" onclick="togglePlaylist()">
+        <i class="fas fa-play" id="musicIconTop"></i>
+    </div>
+
+    <div id="youtube-player-hidden"></div>
+
+    <div class="container">
+        <img src="https://i.ibb.co/RGcNHxQk/a95830c7849932677461b64fde5b79e4.jpg" alt="Logo" class="profile-img">
+        <h1>@helloaapk</h1>
+
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/LdaIJocV8vk" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <div class="links-container">
+            <a href="https://youtube.com/@pocoyobrasil" class="link-icon-only" target="_blank">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+
+        <div class="footer">© 2026 @helloaapk</div>
+    </div>
+
+    <script>
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        var isPlaying = false;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-player-hidden', {
+                height: '0',
+                width: '0',
+                playerVars: {
+                    'listType': 'playlist',
+                    'list': 'PLRBp0Fe2Gpgn8Y9qI-p0aTxVtw8onBSFj', // ID da sua playlist
+                    'playsinline': 1,
+                    'controls': 0,
+                    'enablejsapi': 1
+                }
+            });
+        }
+
+        function togglePlaylist() {
+            const btn = document.getElementById("musicBtnTop");
+            const icon = document.getElementById("musicIconTop");
+
+            if (!isPlaying) {
+                player.playVideo();
+                icon.className = "fas fa-pause";
+                btn.classList.add("active");
+                isPlaying = true;
+            } else {
+                player.pauseVideo();
+                icon.className = "fas fa-play";
+                btn.classList.remove("active");
+                isPlaying = false;
+            }
+        }
+
+        // Fundo Matrix Azul
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const characters = "HELLOAAAPK0123456789";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(255, 255, 255, 0.15)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0093d3"; 
+            ctx.font = fontSize + "px monospace";
+            drops.forEach((y, i) => {
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 40);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
